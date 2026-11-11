@@ -1,0 +1,60 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "PC1T_Hra_Lode",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "lode::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-lode-Debug-237789691f79ed9b0ea6.json",
+					"name" : "lode",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/micha/OneDrive/Dokumenty/\u0160kola/Informa\u010dn\u00ed bezpe\u010dnost - FEKT/Programov\u00e1n\u00ed/Jazyk C/Projekty/PC1T-projekt1-hra-lode/out/build/x64-Debug",
+		"source" : "C:/Users/micha/OneDrive/Dokumenty/\u0160kola/Informa\u010dn\u00ed bezpe\u010dnost - FEKT/Programov\u00e1n\u00ed/Jazyk C/Projekty/PC1T-projekt1-hra-lode"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 8
+	}
+}
