@@ -1,3 +1,0 @@
-C:/Users/micha/OneDrive/Dokumenty/Škola/Informační bezpečnost - FEKT/Programování/Jazyk C/Projekty/PC1T-projekt1-hra-lode/out/build/x64-Debug/CMakeFiles/lode.dir
-C:/Users/micha/OneDrive/Dokumenty/Škola/Informační bezpečnost - FEKT/Programování/Jazyk C/Projekty/PC1T-projekt1-hra-lode/out/build/x64-Debug/CMakeFiles/edit_cache.dir
-C:/Users/micha/OneDrive/Dokumenty/Škola/Informační bezpečnost - FEKT/Programování/Jazyk C/Projekty/PC1T-projekt1-hra-lode/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
