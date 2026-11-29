@@ -5,7 +5,8 @@
 #include <time.h>
 #include "pole.h"
 #include "lode.h"
-
+#include "strelba.h"
+#include <string.h>
 
 void gotoxy(int x, int y);
 void Hra();
@@ -102,13 +103,69 @@ void Hra()
 		}
 	}
 
+	nahodneRozmisteni(pocitac);
 
 	system("cls");
 
 	printf("\n=== SINGLE PLAYER ===\n\n");
 
-	printf("Tvoje pole:\n\n");
-	vypisPole(hrac);
+	char zprava[50] = "";
+	int vysledek;
+
+	while (1)
+	{
+		system("cls");
+
+		printf("\n=== SINGLE PLAYER ===\n\n");
+
+		vypisDvePole(hrac, pocitac);
+		printf("\nPosledni akce: %s\n", zprava);
+
+		printf("\nJsi na tahu:\n");
+
+		vysledek = vystrel(pocitac);
+
+		if (vysledek == 1)
+		{
+			strcpy(zprava, "Zasah!");
+		}
+		else if (vysledek == 0)
+		{
+			strcpy(zprava, "Minul jsi!");
+		}
+		else
+		{
+			strcpy(zprava, "Na toto misto jsi uz strilel!");
+		}
+
+		if (!zbylyLode(pocitac))
+		{
+			system("cls");
+
+			printf("\n=== HRA LODE ===\n\n");
+
+			vypisDvePole(hrac, pocitac);
+
+			printf("\nVyhral jsi!\n");
+
+			break;
+		}
+
+		vystrelPocitace(hrac);
+
+		if (!zbylyLode(hrac))
+		{
+			system("cls");
+
+			printf("\n=== HRA LODE ===\n\n");
+
+			vypisDvePole(hrac, pocitac);
+
+			printf("\nPocitac vyhral!\n");
+
+			break;
+		}
+	}
 }
 void Hra_2()
 {

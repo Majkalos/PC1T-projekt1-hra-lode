@@ -4,4 +4,5 @@
 
 void vytvorPole(char pole[10][10]);
 void vypisPole(char pole[10][10]);
+void vypisDvePole(char hrac[10][10], char pocitac[10][10]);
 #endif

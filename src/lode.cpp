@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-
 #include "lode.h"
 void rucniRozmisteni(char pole[10][10], int delka)
 {
@@ -65,6 +64,7 @@ void rucniRozmisteni(char pole[10][10], int delka)
                 {
                     printf("\nLode se nesmi dotykat!\n");
                     platne = 0;
+                    break;
                 }
             }
         }
@@ -79,6 +79,7 @@ void rucniRozmisteni(char pole[10][10], int delka)
                 {
                     printf("\nLode se nesmi dotykat!\n");
                     platne = 0;
+                    break;
                 }
             }
         }
@@ -124,11 +125,92 @@ int lzeUmistit(char pole[10][10], int radek, int sloupec)
 }
 void nahodneRozmisteni(char pole[10][10])
 {
+    int lode[] = { 4, 3, 3, 2, 2, 2, 1, 1, 1, 1 };
+
+    int delka;
     int radek;
     int sloupec;
+    char smer;
 
-    radek = rand() % 10;
-    sloupec = rand() % 10;
+    int i;
+    int j;
+    int platne;
 
-    pole[radek][sloupec] = 'S';
+    for (j = 0; j < 10; j++)
+    {
+        delka = lode[j];
+
+        do
+        {
+            platne = 1;
+
+            radek = rand() % 10 + 1;
+            sloupec = rand() % 10;
+
+            if (rand() % 2 == 0)
+            {
+                smer = 'H';
+            }
+            else
+            {
+                smer = 'V';
+            }
+
+            if (smer == 'H' &&
+                sloupec + delka > 10)
+            {
+                platne = 0;
+            }
+
+            if (smer == 'V' &&
+                radek - 1 + delka > 10)
+            {
+                platne = 0;
+            }
+
+            if (smer == 'H')
+            {
+                for (i = 0; i < delka; i++)
+                {
+                    if (!lzeUmistit(
+                        pole,
+                        radek - 1,
+                        sloupec + i))
+                    {
+                        platne = 0;
+                    }
+                }
+            }
+
+            if (smer == 'V')
+            {
+                for (i = 0; i < delka; i++)
+                {
+                    if (!lzeUmistit(
+                        pole,
+                        radek - 1 + i,
+                        sloupec))
+                    {
+                        platne = 0;
+                    }
+                }
+            }
+
+        } while (platne == 0);
+
+        if (smer == 'H')
+        {
+            for (i = 0; i < delka; i++)
+            {
+                pole[radek - 1][sloupec + i] = 'S';
+            }
+        }
+        else
+        {
+            for (i = 0; i < delka; i++)
+            {
+                pole[radek - 1 + i][sloupec] = 'S';
+            }
+        }
+    }
 }
