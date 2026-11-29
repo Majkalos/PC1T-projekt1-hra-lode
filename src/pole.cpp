@@ -67,3 +67,39 @@ void vypisDvePole(char hrac[10][10], char pocitac[10][10])
        printf("\n");
     }
 }
+
+void vypisDvePoleHracu(char hrac[10][10], char souper[10][10])
+{
+    int i, j;
+
+    printf("      TVOJE POLE                       POLE SOUPERE\n\n");
+
+    printf("   A B C D E F G H I J          A B C D E F G H I J\n");
+
+    for (i = 0; i < 10; i++)
+    {
+        printf("%2d ", i + 1);
+
+        for (j = 0; j < 10; j++)
+        {
+            printf("%c ", hrac[i][j]);
+        }
+
+        printf("      ");
+
+        printf("%2d ", i + 1);
+
+        for (j = 0; j < 10; j++)
+        {
+            if (souper[i][j] == 'S')
+            {
+                printf("~ ");
+            }
+            else
+            {
+                printf("%c ", souper[i][j]);
+            }
+        }
+        printf("\n");
+    }
+}
