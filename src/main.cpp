@@ -7,6 +7,7 @@
 #include "lode.h"
 #include "strelba.h"
 #include <string.h>
+#include "ai.h"
 
 void gotoxy(int x, int y);
 void Hra();
@@ -109,8 +110,12 @@ void Hra()
 
 	printf("\n=== SINGLE PLAYER ===\n\n");
 
-	char zprava[50] = "";
+	char zprava[50] = " ";
+	char zpravaPC[50] = " ";
 	int vysledek;
+	int vysledekPocitace;
+	int radekPC;
+	int sloupecPC;
 
 	while (1)
 	{
@@ -119,23 +124,24 @@ void Hra()
 		printf("\n=== SINGLE PLAYER ===\n\n");
 
 		vypisDvePole(hrac, pocitac);
-		printf("\nPosledni akce: %s\n", zprava);
+		printf("\nTvuj posledni tah:     %s\n", zprava);
+		printf("Posledni tah pocitace: %s\n", zpravaPC);
 
 		printf("\nJsi na tahu:\n");
 
 		vysledek = vystrel(pocitac);
 
-		if (vysledek == 1)
+		switch (vysledek)
 		{
+		case 2:
+			strcpy(zprava, "Lod potopena!");
+			break;
+		case 1:
 			strcpy(zprava, "Zasah!");
-		}
-		else if (vysledek == 0)
-		{
+			break;
+		default:
 			strcpy(zprava, "Minul jsi!");
-		}
-		else
-		{
-			strcpy(zprava, "Na toto misto jsi uz strilel!");
+			break;
 		}
 
 		if (!zbylyLode(pocitac))
@@ -145,13 +151,27 @@ void Hra()
 			printf("\n=== HRA LODE ===\n\n");
 
 			vypisDvePole(hrac, pocitac);
+			printf("\nTvuj posledni tah: %s\n", zprava);
 
 			printf("\nVyhral jsi!\n");
 
 			break;
 		}
 
-		vystrelPocitace(hrac);
+		vysledekPocitace = vystrelPocitace(hrac, &radekPC, &sloupecPC);
+
+		switch (vysledekPocitace)
+		{
+		case 2:
+			sprintf(zpravaPC, "%c%d - Lod potopena!", 'A' + sloupecPC, radekPC + 1);
+			break;
+		case 1:
+			sprintf(zpravaPC, "%c%d - Zasah!", 'A' + sloupecPC, radekPC + 1);
+			break;
+		default:
+			sprintf(zpravaPC, "%c%d - Minul.", 'A' + sloupecPC, radekPC + 1);
+			break;
+		}
 
 		if (!zbylyLode(hrac))
 		{
@@ -160,6 +180,7 @@ void Hra()
 			printf("\n=== HRA LODE ===\n\n");
 
 			vypisDvePole(hrac, pocitac);
+			printf("\nPosledni tah pocitace: %s\n", zpravaPC);
 
 			printf("\nPocitac vyhral!\n");
 
